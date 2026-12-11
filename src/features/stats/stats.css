@@ -1,0 +1,5 @@
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px}
+.stat b{display:block;font-size:28px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat small{font-size:.55em;color:var(--mut);font-weight:500}
+.stat span{font-size:13px;color:var(--mut)}
+@media(max-width:600px){.stats{gap:6px 20px}.stat b{font-size:22px}}
