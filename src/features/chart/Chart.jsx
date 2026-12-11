@@ -1,4 +1,4 @@
-import { GROUPS, rowsFor } from '@/data'
+import { groupsFor, rowsFor, scriptByKey } from '@/data'
 import { level, scriptOf } from '@/features/progress'
 import SegmentedControl from '@/shared/components/SegmentedControl.jsx'
 import { useT } from '@/shared/i18n'
@@ -7,17 +7,19 @@ import './chart.css'
 // Gojūon chart: a mastery map whose rows toggle what is practised.
 export default function Chart({ st, current, onGroup, onToggleRow, onSelect }) {
   const t = useT()
-  const group = GROUPS.find((g) => g.key === st.group)
-  const rows = rowsFor(scriptOf(st)).filter((r) => r.group === group.key)
+  const script = scriptByKey(scriptOf(st))
+  const groups = groupsFor(script.key)
+  const group = groups.find((g) => g.key === st.group) || groups[0]
+  const rows = rowsFor(script.key).filter((r) => r.group === group.key)
 
   return (
     <section className="chart" aria-label={t('chart')}>
       <div className="chead">
-        <h2>{t('chartTitle')}</h2>
-        <SegmentedControl label={t('chartGroup')} options={GROUPS.map((g) => ({ key: g.key, label: t(g.key) }))} value={group.key} onChange={onGroup} />
+        <h2>{t(script.chart)}</h2>
+        <SegmentedControl label={t('chartGroup')} options={groups.map((g) => ({ key: g.key, label: t(g.key) }))} value={group.key} onChange={onGroup} />
       </div>
 
-      <div className="tbl">
+      <div className={`tbl ${script.key}`}>
         {rows.map((r) => (
           <div key={r.key} className={`r${st.on[r.key] ? '' : ' off'}`} style={{ '--n': group.cols }}>
             <button className="rl" aria-pressed={!!st.on[r.key]} onClick={() => onToggleRow(r.key)}>
@@ -35,7 +37,7 @@ export default function Chart({ st, current, onGroup, onToggleRow, onSelect }) {
                   onClick={() => onSelect(c)}
                 >
                   <span className="kana">{c.j}</span>
-                  <small>{c.r}</small>
+                  <small>{c.d ? `${c.d} · ${c.r}` : c.r}</small>
                 </button>
               )
             })}

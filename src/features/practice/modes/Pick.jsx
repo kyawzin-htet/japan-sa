@@ -14,7 +14,7 @@ export default function Pick({ card, level, stamped, onScore, onAdvance }) {
     const ok = choices[i] === item
     setPicked(i)
     onScore(ok)
-    speak(item.j)
+    speak(item.k)
     onAdvance(ok ? 700 : 1700)
   }
   useKey((e) => /^[1-4]$/.test(e.key) && choose(+e.key - 1))

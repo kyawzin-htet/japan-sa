@@ -21,7 +21,7 @@ export default function Type({ card, level, stamped, onScore, onAdvance, onNext 
     const ok = accepts(item, value)
     setResult(ok)
     onScore(ok)
-    speak(item.j)
+    speak(item.k)
     if (ok) onAdvance(650)
   }
 

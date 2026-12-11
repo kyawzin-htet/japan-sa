@@ -22,7 +22,7 @@ export default function PracticePanel({ st, deck, onMode }) {
           stamped={deck.stamped}
           onReveal={() => {
             deck.reveal()
-            speak(card.item.j)
+            speak(card.item.k)
           }}
           onScore={deck.score}
           onAdvance={deck.advance}

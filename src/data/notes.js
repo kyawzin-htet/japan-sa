@@ -43,7 +43,38 @@ const KATA_NOTES_MY = {
   ノ: 'အချက်တစ်ချက်တည်း- ၎င်းကို ဖြတ်ထားသော メ နှင့် နှိုင်းယှဉ်ပါ။',
 }
 
+// Sound changes in numbers, keyed by numeral.
+const NUM_NOTES = {
+  三百: '“hyaku” becomes “byaku” after san.',
+  六百: 'roku + hyaku becomes “roppyaku”.',
+  八百: 'hachi + hyaku becomes “happyaku”.',
+  三千: '“sen” becomes “zen” after san.',
+  八千: 'hachi + sen becomes “hassen”.',
+  零: '〇 is also used for zero, as in phone numbers and years.',
+}
+
+const NUM_NOTES_MY = {
+  三百: 'san နောက်တွင် “hyaku” သည် “byaku” ဖြစ်သွားသည်။',
+  六百: 'roku + hyaku သည် “roppyaku” ဖြစ်သွားသည်။',
+  八百: 'hachi + hyaku သည် “happyaku” ဖြစ်သွားသည်။',
+  三千: 'san နောက်တွင် “sen” သည် “zen” ဖြစ်သွားသည်။',
+  八千: 'hachi + sen သည် “hassen” ဖြစ်သွားသည်။',
+  零: 'ဖုန်းနံပါတ်နှင့် ခုနှစ်များတွင် သုညအတွက် 〇 ကိုလည်း သုံးသည်။',
+}
+
+// Numbers: the value in digits, other readings, then any sound-change note.
+function numNote(item, lang) {
+  const my = lang === 'my'
+  const alt = item.alt.map((a) => `“${a}”`).join(', ')
+  const parts = [`= ${item.d}.`]
+  if (alt) parts.push(my ? `${alt} ဟုလည်း ဖတ်သည်။` : `Also read ${alt}.`)
+  const extra = (my ? NUM_NOTES_MY : NUM_NOTES)[item.j]
+  if (extra) parts.push(extra)
+  return parts.join(' ')
+}
+
 export const noteFor = (item, lang = 'en') => {
+  if (item.script === 'num') return numNote(item, lang)
   const kata = item.script === 'kata'
   const notes = lang === 'my' ? (kata ? KATA_NOTES_MY : NOTES_MY) : kata ? KATA_NOTES : NOTES
   return notes[item.j]

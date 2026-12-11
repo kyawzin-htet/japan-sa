@@ -1,3 +1,5 @@
+import { NUM_GROUPS, NUM_ROWS } from './numbers.js'
+
 // Hiragana rows: [row key, group, "kana+romaji" tokens; "_" marks an empty cell]
 const RAW = [
   ['a', 'basic', 'あa いi うu えe おo'],
@@ -29,15 +31,17 @@ const RAW = [
   ['pya', 'yoon', 'ぴゃpya ぴゅpyu ぴょpyo'],
 ]
 
-export const GROUPS = [
-  { key: 'basic', label: 'Basic', cols: 5 },
-  { key: 'dakuten', label: 'Dakuten', cols: 5 },
-  { key: 'yoon', label: 'Combos', cols: 3 },
+const KANA_GROUPS = [
+  { key: 'basic', cols: 5 },
+  { key: 'dakuten', cols: 5 },
+  { key: 'yoon', cols: 3 },
 ]
 
+// chart: the i18n key of the chart's title
 export const SCRIPTS = [
-  { key: 'hira', label: 'Hiragana', name: 'ひらがな', hash: 'hiragana' },
-  { key: 'kata', label: 'Katakana', name: 'カタカナ', hash: 'katakana' },
+  { key: 'hira', label: 'Hiragana', name: 'ひらがな', hash: 'hiragana', chart: 'chartTitle' },
+  { key: 'kata', label: 'Katakana', name: 'カタカナ', hash: 'katakana', chart: 'chartTitle' },
+  { key: 'num', label: 'Numbers', name: '数字', hash: 'numbers', chart: 'numChartTitle' },
 ]
 
 // Katakana sits exactly 0x60 code points above hiragana for every kana used here.
@@ -51,14 +55,19 @@ const build = (script) =>
       if (t === '_') return null
       const [, h, r] = t.match(/^([^a-z]+)([a-z]+)$/)
       // h: hiragana form, used to look up alternate spellings
-      return { j: script === 'kata' ? toKata(h) : h, h, r, row: key, script }
+      const j = script === 'kata' ? toKata(h) : h
+      // k: what is spoken aloud
+      return { j, h, r, k: j, row: key, script }
     }),
   }))
 
-const ROWS_BY = { hira: build('hira'), kata: build('kata') }
+const ROWS_BY = { hira: build('hira'), kata: build('kata'), num: NUM_ROWS }
+const GROUPS_BY = { hira: KANA_GROUPS, kata: KANA_GROUPS, num: NUM_GROUPS }
 const ITEMS_BY = Object.fromEntries(Object.entries(ROWS_BY).map(([k, rows]) => [k, rows.flatMap((r) => r.cells.filter(Boolean))]))
 
 export const rowsFor = (script) => ROWS_BY[script]
+export const groupsFor = (script) => GROUPS_BY[script]
+export const ALL_ROWS = Object.values(ROWS_BY).flat()
 export const itemsFor = (script) => ITEMS_BY[script]
 export const ROWS = ROWS_BY.hira
 

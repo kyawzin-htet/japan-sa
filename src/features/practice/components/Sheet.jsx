@@ -12,7 +12,7 @@ export default function Sheet({ item, level, stamped, sound = true, children }) 
         {t('tag', item.row, level)}
       </span>
       {sound && (
-        <button className="btn ico say" aria-label={t('playSound')} onClick={() => speak(item.j)}>
+        <button className="btn ico say" aria-label={t('playSound')} onClick={() => speak(item.k)}>
           <SpeakIcon />
         </button>
       )}

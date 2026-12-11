@@ -42,7 +42,7 @@ function Main() {
   const select = (item) => {
     dispatch({ type: 'mode', mode: 'learn' })
     deck.show(item, true)
-    speak(item.j)
+    speak(item.k)
     // On a single-column layout the card is above the chart: bring it into view.
     focusPractice()
   }

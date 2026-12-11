@@ -5,8 +5,12 @@ const ALT = {
   じゃ: 'jya zya', じゅ: 'jyu zyu', じょ: 'jyo zyo',
 }
 
+// Long vowels may be typed doubled (juu), with a macron (jū) or short (ju).
+const plain = (s) => s.replace(/ū/g, 'uu').replace(/ō/g, 'ou').replace(/uu/g, 'u').replace(/ou/g, 'o')
+
 // True when the typed romaji matches the item's reading or an accepted alternative.
 export function accepts(item, input) {
-  const v = input.trim().toLowerCase()
-  return v === item.r || (ALT[item.h] || '').split(' ').includes(v)
+  const v = plain(input.trim().toLowerCase().replace(/\s+/g, ''))
+  const ok = [item.r, ...(item.alt || []), ...(ALT[item.h] || '').split(' ').filter(Boolean)]
+  return ok.some((r) => plain(r) === v)
 }
