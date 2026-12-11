@@ -16,6 +16,15 @@ export default function App() {
   )
 }
 
+// On phones, scroll the practice area to the top so the card and its buttons fit on screen.
+function focusPractice() {
+  if (!matchMedia('(max-width: 820px)').matches) return
+  const el = document.getElementById('practice')
+  if (!el || Math.abs(el.getBoundingClientRect().top) < 24) return
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches
+  el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' })
+}
+
 function Main() {
   const t = useT()
   const [st, dispatch] = useProgress()
@@ -27,12 +36,15 @@ function Main() {
   const setMode = (mode) => {
     dispatch({ type: 'mode', mode })
     deck.next()
+    focusPractice()
   }
   // Tapping a kana on the chart opens it as a revealed study card.
   const select = (item) => {
     dispatch({ type: 'mode', mode: 'learn' })
     deck.show(item, true)
     speak(item.j)
+    // On a single-column layout the card is above the chart: bring it into view.
+    focusPractice()
   }
 
   return (

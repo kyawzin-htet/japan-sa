@@ -12,7 +12,7 @@ export default function PracticePanel({ st, deck, onMode }) {
   const { View } = modeByKey(st.mode)
 
   return (
-    <section aria-label={t('practice')}>
+    <section id="practice" aria-label={t('practice')}>
       <SegmentedControl label={t('mode')} options={MODES.map((m) => ({ key: m.key, label: t(m.key) }))} value={st.mode} onChange={onMode} />
       {card.item ? (
         <View
