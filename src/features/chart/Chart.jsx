@@ -28,6 +28,8 @@ export default function Chart({ st, current, onGroup, onToggleRow, onSelect }) {
             {r.cells.map((c, i) => {
               if (!c) return <span className="e" key={i} />
               const l = level(st, c.j)
+              // Three-character numerals (二十六) get a smaller face and just the digits below.
+              const long = c.j.length > 2
               return (
                 <button
                   key={c.j}
@@ -36,8 +38,8 @@ export default function Chart({ st, current, onGroup, onToggleRow, onSelect }) {
                   aria-label={t('cellLabel', c.j, c.r, l)}
                   onClick={() => onSelect(c)}
                 >
-                  <span className="kana">{c.j}</span>
-                  <small>{c.d ? `${c.d} · ${c.r}` : c.r}</small>
+                  <span className={`kana${long ? ' long' : ''}`}>{c.j}</span>
+                  <small>{long ? c.d : c.d ? `${c.d} · ${c.r}` : c.r}</small>
                 </button>
               )
             })}

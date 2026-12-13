@@ -34,6 +34,7 @@ export default {
   yoon: 'Combos',
   numChartTitle: 'Number chart',
   tens: 'Teens & tens',
+  two: '21–99',
   sound: 'Sound changes',
   cellLabel: (j, r, l) => `${j} ${r}, level ${l} of 5`,
   mastery: 'Mastery',

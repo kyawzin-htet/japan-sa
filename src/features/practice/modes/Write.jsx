@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useT } from '@/shared/i18n'
 import { useKey } from '@/shared/hooks/useKey.js'
 import { GuideKana } from '../components/BigKana.jsx'
+import Reading from '../components/Reading.jsx'
 import RateButtons from '../components/RateButtons.jsx'
 import Sheet from '../components/Sheet.jsx'
 import { useDrawingCanvas } from '../hooks/useDrawingCanvas.js'
@@ -21,7 +22,9 @@ export default function Write({ card, level, stamped, onScore, onAdvance }) {
       <Sheet item={item} level={level} stamped={stamped}>
         <GuideKana item={item} hidden={!guide} />
         <canvas ref={canvas} aria-label={t('drawingArea')} />
-        <div className="read">{item.r}</div>
+        <div className="read">
+          <Reading item={item} />
+        </div>
       </Sheet>
       <div className="ctl">
         <button className="btn" onClick={clear}>

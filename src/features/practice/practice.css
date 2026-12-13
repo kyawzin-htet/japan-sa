@@ -6,6 +6,7 @@
 .big.latin{font-family:var(--sans);font-weight:500;font-size:clamp(80px,12vw,140px);letter-spacing:-.03em}
 .big.yo{font-size:clamp(90px,14vw,170px)}
 .read{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:26px;font-weight:700;color:var(--ind);min-height:1.4em}
+.read small{display:block;font-size:15px;font-weight:500;color:var(--mut);margin-top:2px}
 .tag{position:absolute;top:12px;left:14px;font-size:13px;color:var(--mut)}
 .say{position:absolute;top:8px;right:8px}
 .stamp{position:absolute;right:7%;bottom:12%;width:92px;height:92px;opacity:0;transform:rotate(-12deg) scale(1.4);pointer-events:none}

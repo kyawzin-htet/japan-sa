@@ -32,6 +32,7 @@ export default {
   yoon: 'ပေါင်းစပ်',
   numChartTitle: 'ဂဏန်း ဇယား',
   tens: 'ဆယ်ဂဏန်းများ',
+  two: '၂၁–၉၉',
   sound: 'အသံပြောင်းခြင်း',
   cellLabel: (j, r, l) => `${j} ${r}၊ အဆင့် ${l}/5`,
   mastery: 'ကျွမ်းကျင်မှု',

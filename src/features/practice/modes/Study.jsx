@@ -2,6 +2,7 @@ import { noteFor } from '@/data'
 import { useT } from '@/shared/i18n'
 import { useKey } from '@/shared/hooks/useKey.js'
 import BigKana from '../components/BigKana.jsx'
+import Reading from '../components/Reading.jsx'
 import RateButtons from '../components/RateButtons.jsx'
 import Sheet from '../components/Sheet.jsx'
 import { useRate } from '../hooks/useRate.js'
@@ -21,7 +22,7 @@ export default function Study({ card, level, stamped, onReveal, onScore, onAdvan
     <>
       <Sheet item={item} level={level} stamped={stamped}>
         <BigKana item={item} />
-        <div className="read">{reveal ? item.r : ''}</div>
+        <div className="read">{reveal && <Reading item={item} />}</div>
       </Sheet>
       <div className="ctl">
         {reveal ? (

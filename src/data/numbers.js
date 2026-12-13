@@ -14,10 +14,11 @@ const RAW = [
 export const NUM_GROUPS = [
   { key: 'basic', cols: 5 },
   { key: 'tens', cols: 5 },
+  { key: 'two', cols: 5 },
   { key: 'sound', cols: 5 },
 ]
 
-export const NUM_ROWS = RAW.map(([key, group, s]) => ({
+const fromRaw = ([key, group, s]) => ({
   key,
   group,
   cells: s.split(' ').map((t) => {
@@ -26,4 +27,50 @@ export const NUM_ROWS = RAW.map(([key, group, s]) => ({
     // k: kana reading, spoken aloud; d: the value in digits; alt: other accepted romaji
     return { j, r, k, d: Number(d).toLocaleString('en'), alt: alt ? alt.split('/') : [], row: key, script: 'num' }
   }),
-}))
+})
+
+// Digits 1–9: kanji, then [romaji, kana] readings, the usual one first.
+const DIGITS = [
+  null,
+  ['一', ['ichi', 'いち']],
+  ['二', ['ni', 'に']],
+  ['三', ['san', 'さん']],
+  ['四', ['yon', 'よん'], ['shi', 'し']],
+  ['五', ['go', 'ご']],
+  ['六', ['roku', 'ろく']],
+  ['七', ['nana', 'なな'], ['shichi', 'しち']],
+  ['八', ['hachi', 'はち']],
+  ['九', ['kyuu', 'きゅう'], ['ku', 'く']],
+]
+
+// Only nana stands in for 7 in the tens (ななじゅう); yon for 4, kyuu for 9.
+const TENS_READINGS = { 7: [['nana', 'なな'], ['shichi', 'しち']] }
+
+// One number from 21 to 99: tens digit + じゅう + units digit, e.g. 26 → 二十六, にじゅうろく.
+function twoDigit(n, row) {
+  const t = Math.floor(n / 10)
+  const u = n % 10
+  const [tj] = DIGITS[t]
+  const [uj, ...units] = DIGITS[u]
+  const tens = TENS_READINGS[t] || [DIGITS[t][1]]
+  const readings = tens.flatMap(([tr]) => units.map(([ur]) => `${tr}juu${ur}`))
+  const [tr, tk] = tens[0]
+  const [ur, uk] = units[0]
+  return { j: `${tj}十${uj}`, r: `${tr}juu${ur}`, k: `${tk}じゅう${uk}`, d: String(n), alt: readings.slice(1), row, script: 'num' }
+}
+
+// 21–99 without the round tens, two chart rows per ten: 21–25 and 26–29, and so on.
+const TWO_DIGIT_ROWS = [2, 3, 4, 5, 6, 7, 8, 9].flatMap((t) =>
+  [
+    [1, 5],
+    [6, 9],
+  ].map(([a, b]) => {
+    const key = `${t}${a}–${t}${b}`
+    const cells = []
+    for (let u = a; u <= b; u++) cells.push(twoDigit(t * 10 + u, key))
+    while (cells.length < 5) cells.push(null)
+    return { key, group: 'two', cells }
+  }),
+)
+
+export const NUM_ROWS = [...RAW.map(fromRaw), ...TWO_DIGIT_ROWS]
