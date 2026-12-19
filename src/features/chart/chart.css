@@ -21,3 +21,17 @@
 .legend i{width:22px;height:14px;border-radius:3px;border:1px solid var(--line);display:inline-block}
 @media(max-width:600px){.c .kana{font-size:20px}.c .kana.long{font-size:14px}.r{grid-template-columns:2.9em repeat(var(--n),minmax(0,1fr))}.tbl.num .r{grid-template-columns:4em repeat(var(--n),minmax(0,1fr))}.c small{font-size:11px;text-align:center}}
 @media(max-width:600px){.chead .seg{width:100%}.c{min-height:52px}.tbl{gap:5px}.r{gap:5px}}
+/* Phrases: each row is a heading with its phrases wrapping underneath. */
+.tbl.word{gap:10px}
+.tbl.word .r{display:flex;flex-wrap:wrap;gap:4px}
+.tbl.word .rl{flex:0 0 100%;min-height:34px}
+.tbl.word .c{flex:1 1 auto;padding:4px 12px;min-height:48px}
+.tbl.word .c .kana{font-size:20px;white-space:nowrap}
+@media(max-width:600px){.tbl.word .c .kana{font-size:18px}}
+.tbl.word.ages .r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tbl.word.ages .rl{grid-column:1/-1}
+.tbl.word.ages .c{padding:4px 0}
+/* Five phrase groups: let the group switch wrap onto two lines on phones. */
+@media(max-width:600px){.chart.word .chead .seg{flex-wrap:wrap}.chart.word .chead .seg button{flex:1 1 30%}}
+.c small.my{font-size:12px;line-height:1.5;margin-top:1px;white-space:normal;text-align:center}
+.c.hi small.my{color:color-mix(in srgb,var(--bg) 80%,transparent)}

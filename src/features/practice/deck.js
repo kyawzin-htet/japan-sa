@@ -11,10 +11,13 @@ export function pickNext(st, current) {
 }
 
 // Four options with distinct readings, preferring kana from the selected rows.
+// Phrases are matched by chart group (greetings with greetings, ages with ages) instead of length.
 export function makeChoices(item, on) {
-  const same = itemsFor(item.script).filter((i) => i.r !== item.r && i.j.length === item.j.length)
+  const word = item.script === 'word'
+  const all = itemsFor(item.script).filter((i) => i.r !== item.r)
+  const same = word ? all.filter((i) => i.group === item.group) : all.filter((i) => i.j.length === item.j.length)
   const near = same.filter((i) => on[i.row])
-  const src = near.length >= 3 ? near : same
+  const src = near.length >= 3 ? near : same.length >= 3 ? same : all
   const d = []
   while (d.length < 3) {
     const x = randomItem(src)

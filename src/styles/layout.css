@@ -30,3 +30,11 @@ header p{margin:6px 0 0;color:var(--mut);max-width:52ch}
  .foot{flex-direction:column;gap:6px}
  .link{min-height:44px}
 }
+/* Four scripts don't fit one row on a phone: two by two. */
+@media(max-width:600px){header .seg.script{flex-wrap:wrap}header .seg.script button{flex:1 1 calc(50% - 4px)}}
+/* Top-bar tools: the sound switch beside the language switch. */
+.tools{display:flex;align-items:center;gap:8px}
+.btn.sound{min-height:44px;border-radius:12px;background:var(--paper);display:grid;place-items:center}
+.btn.sound[aria-pressed=false]{color:var(--mut)}
+/* Narrow phones: keep the top bar on one line by dropping the Burmese subtitle. */
+@media(max-width:420px){.top{flex-wrap:nowrap}.brand [lang=my]{display:none}.tools{gap:6px}.btn.sound{min-width:42px;padding:0 10px}}

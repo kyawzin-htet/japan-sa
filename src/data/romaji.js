@@ -10,7 +10,7 @@ const plain = (s) => s.replace(/ū/g, 'uu').replace(/ō/g, 'ou').replace(/uu/g, 
 
 // True when the typed romaji matches the item's reading or an accepted alternative.
 export function accepts(item, input) {
-  const v = plain(input.trim().toLowerCase().replace(/\s+/g, ''))
+  const v = plain(input.trim().toLowerCase().replace(/[\s'’?？.!-]+/g, ''))
   const ok = [item.r, ...(item.alt || []), ...(ALT[item.h] || '').split(' ').filter(Boolean)]
-  return ok.some((r) => plain(r) === v)
+  return ok.some((r) => plain(r.replace(/\s+/g, '')) === v)
 }

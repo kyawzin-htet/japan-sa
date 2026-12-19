@@ -3,6 +3,7 @@ import { accepts, noteFor } from '@/data'
 import { useT } from '@/shared/i18n'
 import { speak } from '@/shared/lib/speech.js'
 import BigKana from '../components/BigKana.jsx'
+import Reading from '../components/Reading.jsx'
 import Sheet from '../components/Sheet.jsx'
 
 // Type the romaji reading of the kana shown.
@@ -29,7 +30,7 @@ export default function Type({ card, level, stamped, onScore, onAdvance, onNext 
     <>
       <Sheet item={item} level={level} stamped={stamped}>
         <BigKana item={item} />
-        <div className="read">{result !== null ? item.r : ''}</div>
+        <div className="read">{result === null ? '' : item.script === 'word' ? <Reading item={item} /> : item.r}</div>
       </Sheet>
       <form className="ctl" onSubmit={submit}>
         <input

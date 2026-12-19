@@ -1,3 +1,5 @@
+import { wordNote } from './words.js'
+
 // Extra hints shown after a reading is revealed.
 const NOTES = {
   は: 'Also read “wa” as the topic particle.',
@@ -75,7 +77,12 @@ function numNote(item, lang) {
 
 export const noteFor = (item, lang = 'en') => {
   if (item.script === 'num') return numNote(item, lang)
+  if (item.script === 'word') return wordNote(item, lang)
   const kata = item.script === 'kata'
   const notes = lang === 'my' ? (kata ? KATA_NOTES_MY : NOTES_MY) : kata ? KATA_NOTES : NOTES
   return notes[item.j]
 }
+
+// Pick mode: the prompt shown on the card, and the answer shown on each option.
+export const promptOf = (item, lang = 'en') => (item.script === 'word' ? (lang === 'my' ? item.my : item.en) : item.r)
+export const answerOf = (item) => item.a || item.j

@@ -43,3 +43,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
  .read{font-size:22px;bottom:10px}
  .stamp{width:72px;height:72px}
 }
+/* Phrases: the square is a size container so long phrases shrink to fit; Pick shows the meaning and wider answers. */
+.sheet{container-type:inline-size}
+.big.w,.guide.w{font-size:min(clamp(80px,14vw,150px),calc(84cqw / var(--len)));max-width:90cqw;line-height:1.2;text-wrap:balance}
+.guide.w{display:block;position:absolute;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:90cqw;text-align:center}
+.big.mean{font:600 clamp(26px,4.6vw,42px)/1.35 var(--sans);padding:0 10%;text-align:center;text-wrap:balance}
+.opts.w{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.w .opt{font-size:22px;min-height:68px;padding:10px 12px 10px 26px;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:600px){.opts.w .opt{font-size:19px;min-height:60px}}
+.read small.my{font-size:16px;line-height:1.6;color:var(--ink);padding:0 12px}
