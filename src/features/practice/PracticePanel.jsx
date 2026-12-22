@@ -1,4 +1,4 @@
-import { level } from '@/features/progress'
+import { level, scriptOf } from '@/features/progress'
 import { useT } from '@/shared/i18n'
 import { speak } from '@/shared/lib/speech.js'
 import SegmentedControl from '@/shared/components/SegmentedControl.jsx'
@@ -9,11 +9,15 @@ import './practice.css'
 export default function PracticePanel({ st, deck, onMode }) {
   const t = useT()
   const { card } = deck
-  const { View } = modeByKey(st.mode)
+  // Reading passages are studied on the flashcard only.
+  const passages = scriptOf(st) === 'pass'
+  const modes = passages ? MODES.filter((m) => m.key === 'learn') : MODES
+  const mode = passages ? 'learn' : st.mode
+  const { View } = modeByKey(mode)
 
   return (
     <section id="practice" aria-label={t('practice')}>
-      <SegmentedControl label={t('mode')} options={MODES.map((m) => ({ key: m.key, label: t(m.key) }))} value={st.mode} onChange={onMode} />
+      <SegmentedControl label={t('mode')} options={modes.map((m) => ({ key: m.key, label: t(m.key) }))} value={mode} onChange={onMode} />
       {card.item ? (
         <View
           key={`${st.mode}-${card.id}`}

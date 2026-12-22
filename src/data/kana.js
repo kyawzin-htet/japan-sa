@@ -1,5 +1,6 @@
 import { NUM_GROUPS, NUM_ROWS } from './numbers.js'
 import { WORD_GROUPS, WORD_ROWS } from './words.js'
+import { PASS_GROUPS, PASS_ROWS } from './passages.js'
 
 // Hiragana rows: [row key, group, "kana+romaji" tokens; "_" marks an empty cell]
 const RAW = [
@@ -44,10 +45,38 @@ export const SCRIPTS = [
   { key: 'kata', label: 'Katakana', name: 'カタカナ', hash: 'katakana', chart: 'chartTitle' },
   { key: 'num', label: 'Numbers', name: '数字', hash: 'numbers', chart: 'numChartTitle' },
   { key: 'word', label: 'Phrases', name: '言葉', hash: 'phrases', chart: 'wordChartTitle' },
+  { key: 'pass', label: 'Reading', name: '読解', hash: 'reading', chart: 'passChartTitle' },
 ]
 
 // Katakana sits exactly 0x60 code points above hiragana for every kana used here.
 const toKata = (s) => s.replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60))
+
+// Romaji for every kana in both scripts, keyed by the character (or yoon pair): used to annotate passages.
+const SOUND = {}
+for (const [, , s] of RAW)
+  for (const t of s.split(' ')) {
+    if (t === '_') continue
+    const [, h, r] = t.match(/^([^a-z]+)([a-z]+)$/)
+    SOUND[h] = r
+    SOUND[toKata(h)] = r
+  }
+
+// Splits kana text into units, each with the sound it makes: a yoon pair is one unit (きゃ = kya).
+// A small っ doubles the next consonant and ー lengthens the vowel; other characters have no sound here.
+export function soundsOf(text) {
+  const chars = [...text]
+  const out = []
+  for (let i = 0; i < chars.length; i++) {
+    const pair = chars[i] + (chars[i + 1] || '')
+    if ('ゃゅょャュョ'.includes(chars[i + 1]) && SOUND[pair]) {
+      out.push({ ch: pair, r: SOUND[pair] })
+      i++
+    } else if ('っッ'.includes(chars[i])) out.push({ ch: chars[i], r: 'double' })
+    else if (chars[i] === 'ー') out.push({ ch: chars[i], r: 'long' })
+    else out.push({ ch: chars[i], r: SOUND[chars[i]] || null })
+  }
+  return out
+}
 
 const build = (script) =>
   RAW.map(([key, group, s]) => ({
@@ -63,8 +92,8 @@ const build = (script) =>
     }),
   }))
 
-const ROWS_BY = { hira: build('hira'), kata: build('kata'), num: NUM_ROWS, word: WORD_ROWS }
-const GROUPS_BY = { hira: KANA_GROUPS, kata: KANA_GROUPS, num: NUM_GROUPS, word: WORD_GROUPS }
+const ROWS_BY = { hira: build('hira'), kata: build('kata'), num: NUM_ROWS, word: WORD_ROWS, pass: PASS_ROWS }
+const GROUPS_BY = { hira: KANA_GROUPS, kata: KANA_GROUPS, num: NUM_GROUPS, word: WORD_GROUPS, pass: PASS_GROUPS }
 const ITEMS_BY = Object.fromEntries(Object.entries(ROWS_BY).map(([k, rows]) => [k, rows.flatMap((r) => r.cells.filter(Boolean))]))
 
 export const rowsFor = (script) => ROWS_BY[script]

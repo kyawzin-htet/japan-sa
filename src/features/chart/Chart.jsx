@@ -23,16 +23,18 @@ export default function Chart({ st, current, onGroup, onToggleRow, onSelect }) {
         {rows.map((r) => (
           <div key={r.key} className={`r${st.on[r.key] ? '' : ' off'}`} style={{ '--n': group.cols }}>
             <button className="rl" aria-pressed={!!st.on[r.key]} onClick={() => onToggleRow(r.key)}>
-              {r.label ? t(r.label) : r.key}
+              {r.title || (r.label ? t(r.label) : r.key)}
             </button>
             {r.cells.map((c, i) => {
               if (!c) return <span className="e" key={i} />
               const l = level(st, c.j)
               // Three-character numerals (二十六) get a smaller face and just the digits below.
               const word = c.script === 'word'
-              const long = !word && c.j.length > 2
+              // Reading sentences show their romaji under a long line of kana.
+              const pass = c.script === 'pass'
+              const long = !word && !pass && c.j.length > 2
               // Phrases show their romaji, ages their kana reading.
-              const sub = word ? (c.k !== c.j && /\d/.test(c.j) ? c.k : c.r) : long ? c.d : c.d ? `${c.d} · ${c.r}` : c.r
+              const sub = pass ? c.r : word ? (c.k !== c.j && /\d/.test(c.j) ? c.k : c.r) : long ? c.d : c.d ? `${c.d} · ${c.r}` : c.r
               return (
                 <button
                   key={c.j}
