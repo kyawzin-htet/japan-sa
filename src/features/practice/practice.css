@@ -5,8 +5,13 @@
 .big{position:relative;font-size:clamp(120px,19vw,220px);line-height:1;text-align:center}
 .big.latin{font-family:var(--sans);font-weight:500;font-size:clamp(80px,12vw,140px);letter-spacing:-.03em}
 .big.yo{font-size:clamp(90px,14vw,170px)}
+.big.pl{font-size:clamp(15px,2.2vw,20px);line-height:1.9;padding:0 6%;white-space:normal;word-break:keep-all;max-height:62%;overflow:auto}
+.big.ann{line-height:2.1}
+.big ruby rt{font-family:var(--sans);font-size:.42em;color:var(--ind);font-weight:600;letter-spacing:0}
+.big.ps{font-size:clamp(22px,3.6vw,34px);line-height:1.7;padding:0 8%;white-space:normal;word-break:keep-all}
 .read{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:26px;font-weight:700;color:var(--ind);min-height:1.4em}
 .read small{display:block;font-size:15px;font-weight:500;color:var(--mut);margin-top:2px}
+.read small.rom{color:var(--ink);font-weight:600}
 .tag{position:absolute;top:12px;left:14px;font-size:13px;color:var(--mut)}
 .say{position:absolute;top:8px;right:8px}
 .stamp{position:absolute;right:7%;bottom:12%;width:92px;height:92px;opacity:0;transform:rotate(-12deg) scale(1.4);pointer-events:none}

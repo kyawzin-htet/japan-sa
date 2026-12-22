@@ -1,6 +1,13 @@
 // The reading under a card: romaji, or for a number (or an age) its kana with the romaji below.
 // Phrases also show their Burmese meaning underneath.
 export default function Reading({ item }) {
+  if (item.script === 'pass')
+    return (
+      <>
+        <small className="rom">{item.r}</small>
+        <small>{item.en}</small>
+      </>
+    )
   const my = item.script === 'word' && (
     <small className="my" lang="my">
       {item.my}

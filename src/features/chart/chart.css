@@ -21,6 +21,13 @@
 .legend i{width:22px;height:14px;border-radius:3px;border:1px solid var(--line);display:inline-block}
 @media(max-width:600px){.c .kana{font-size:20px}.c .kana.long{font-size:14px}.r{grid-template-columns:2.9em repeat(var(--n),minmax(0,1fr))}.tbl.num .r{grid-template-columns:4em repeat(var(--n),minmax(0,1fr))}.c small{font-size:11px;text-align:center}}
 @media(max-width:600px){.chead .seg{width:100%}.c{min-height:52px}.tbl{gap:5px}.r{gap:5px}}
+/* Reading: each passage is a heading with its sentences stacked underneath, one per line. */
+.tbl.pass{gap:10px}
+.tbl.pass .r{display:flex;flex-wrap:wrap;gap:4px}
+.tbl.pass .rl{flex:0 0 100%;min-height:34px}
+.tbl.pass .c{flex:1 1 100%;padding:6px 12px;min-height:48px}
+.tbl.pass .c .kana{font-size:19px;white-space:normal;text-align:left;align-self:stretch}
+.tbl.pass .c small{text-align:left;align-self:stretch}
 /* Phrases: each row is a heading with its phrases wrapping underneath. */
 .tbl.word{gap:10px}
 .tbl.word .r{display:flex;flex-wrap:wrap;gap:4px}

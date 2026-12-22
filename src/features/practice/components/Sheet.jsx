@@ -11,7 +11,7 @@ export default function Sheet({ item, level, stamped, sound = true, children }) 
   return (
     <div className="sheet">
       <span className="tag">
-        {t('tag', item.label ? t(item.label) : item.row, level)}
+        {t('tag', item.label ? t(item.label) : item.title || item.row, level)}
       </span>
       {sound && soundOn && (
         <button className="btn ico say" aria-label={t('playSound')} onClick={() => speak(item.k)}>

@@ -21,7 +21,7 @@ export default function Study({ card, level, stamped, onReveal, onScore, onAdvan
   return (
     <>
       <Sheet item={item} level={level} stamped={stamped}>
-        <BigKana item={item} />
+        <BigKana item={item} annotate={reveal} />
         <div className="read">{reveal && <Reading item={item} />}</div>
       </Sheet>
       <div className="ctl">
