@@ -1,4 +1,4 @@
-import { groupsFor, rowsFor, scriptByKey } from '@/data'
+import { groupsFor, isWord, rowsFor, scriptByKey } from '@/data'
 import { level, scriptOf } from '@/features/progress'
 import SegmentedControl from '@/shared/components/SegmentedControl.jsx'
 import { useT } from '@/shared/i18n'
@@ -29,7 +29,7 @@ export default function Chart({ st, current, onGroup, onToggleRow, onSelect }) {
               if (!c) return <span className="e" key={i} />
               const l = level(st, c.j)
               // Three-character numerals (二十六) get a smaller face and just the digits below.
-              const word = c.script === 'word'
+              const word = isWord(c)
               // Reading sentences show their romaji under a long line of kana.
               const pass = c.script === 'pass'
               const long = !word && !pass && c.j.length > 2
@@ -43,8 +43,14 @@ export default function Chart({ st, current, onGroup, onToggleRow, onSelect }) {
                   aria-label={t('cellLabel', c.j, c.r, l)}
                   onClick={() => onSelect(c)}
                 >
+                  {c.no && <small className="no">{c.no}</small>}
                   <span className={`kana${long ? ' long' : ''}`}>{c.j}</span>
                   <small>{sub}</small>
+                  {pass && c.my && (
+                    <small className="my" lang="my">
+                      {c.my}
+                    </small>
+                  )}
                   {word && c.group !== 'ages' && (
                     <small className="my" lang="my">
                       {c.my}

@@ -9,6 +9,8 @@ const RAW = [
   ['70–90', 'tens', '七十:nanajuu:ななじゅう:70:shichijuu 八十:hachijuu:はちじゅう:80 九十:kyuujuu:きゅうじゅう:90 _ _'],
   ['×100', 'sound', '二百:nihyaku:にひゃく:200 三百:sanbyaku:さんびゃく:300 六百:roppyaku:ろっぴゃく:600 八百:happyaku:はっぴゃく:800 九百:kyuuhyaku:きゅうひゃく:900'],
   ['×1000', 'sound', '二千:nisen:にせん:2000 三千:sanzen:さんぜん:3000 五千:gosen:ごせん:5000 八千:hassen:はっせん:8000 九千:kyuusen:きゅうせん:9000'],
+  ['371–3274', 'more', 'さんびゃくななじゅういち:sanbyakunanajuuichi:さんびゃくななじゅういち:371:sanbyakushichijuuichi よんひゃくはちじゅう:yonhyakuhachijuu:よんひゃくはちじゅう:480 せんはっぴゃく:senhappyaku:せんはっぴゃく:1800 せんきゅうじゅう:senkyuujuu:せんきゅうじゅう:1090 さんぜんにひゃくななじゅうよん:sanzennihyakunanajuuyon:さんぜんにひゃくななじゅうよん:3274:sanzennihyakunanajuushi'],
+  ['890–33970', 'more', 'いちまんきゅうじゅうろく:ichimankyuujuuroku:いちまんきゅうじゅうろく:10096 にせんにじゅういち:nisennijuuichi:にせんにじゅういち:2021 はっぴゃくきゅうじゅう:happyakukyuujuu:はっぴゃくきゅうじゅう:890 _ さんまんさんぜんきゅうひゃくななじゅう:sanmansanzenkyuuhyakunanajuu:さんまんさんぜんきゅうひゃくななじゅう:33970:sanmansanzenkyuuhyakushichijuu'],
 ]
 
 export const NUM_GROUPS = [
@@ -16,6 +18,7 @@ export const NUM_GROUPS = [
   { key: 'tens', cols: 5 },
   { key: 'two', cols: 5 },
   { key: 'sound', cols: 5 },
+  { key: 'more', cols: 5 },
 ]
 
 const fromRaw = ([key, group, s]) => ({

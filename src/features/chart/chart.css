@@ -30,15 +30,31 @@
 .tbl.pass .c small{text-align:left;align-self:stretch}
 /* Phrases: each row is a heading with its phrases wrapping underneath. */
 .tbl.word{gap:10px}
+.tbl.lesson2{gap:10px}
 .tbl.word .r{display:flex;flex-wrap:wrap;gap:4px}
+.tbl.lesson2 .r{display:flex;flex-wrap:wrap;gap:4px}
 .tbl.word .rl{flex:0 0 100%;min-height:34px}
+.tbl.lesson2 .rl{flex:0 0 100%;min-height:34px}
 .tbl.word .c{flex:1 1 auto;padding:4px 12px;min-height:48px}
+.tbl.lesson2 .c{flex:1 1 auto;padding:4px 12px;min-height:48px}
 .tbl.word .c .kana{font-size:20px;white-space:nowrap}
+.tbl.lesson2 .c .kana{font-size:20px;white-space:nowrap}
 @media(max-width:600px){.tbl.word .c .kana{font-size:18px}}
+@media(max-width:600px){.tbl.lesson2 .c .kana{font-size:18px}}
 .tbl.word.ages .r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tbl.lesson2.ages .r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .tbl.word.ages .rl{grid-column:1/-1}
+.tbl.lesson2.ages .rl{grid-column:1/-1}
 .tbl.word.ages .c{padding:4px 0}
+.tbl.lesson2.ages .c{padding:4px 0}
 /* Five phrase groups: let the group switch wrap onto two lines on phones. */
 @media(max-width:600px){.chart.word .chead .seg{flex-wrap:wrap}.chart.word .chead .seg button{flex:1 1 30%}}
+@media(max-width:600px){.chart.lesson2 .chead .seg{flex-wrap:wrap}.chart.lesson2 .chead .seg button{flex:1 1 30%}}
 .c small.my{font-size:12px;line-height:1.5;margin-top:1px;white-space:normal;text-align:center}
 .c.hi small.my{color:color-mix(in srgb,var(--bg) 80%,transparent)}
+/* Larger numbers hold long hiragana readings: let them wrap inside their cell, and the row names wrap too. */
+.tbl.num.more .rl{white-space:normal;line-height:1.2}
+.tbl.num.more .c .kana.long{white-space:normal;line-height:1.25;font-size:15px;overflow-wrap:anywhere;text-align:center}
+@media(max-width:600px){.tbl.num.more .c .kana.long{font-size:13px}}
+/* Worksheet numbers (e.g. 3-2) shown above each reading sentence. */
+.tbl.pass .c .no{font-size:12px;opacity:.7;text-align:left;align-self:stretch}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { accepts, noteFor } from '@/data'
+import { accepts, isWord, noteFor } from '@/data'
 import { useT } from '@/shared/i18n'
 import { speak } from '@/shared/lib/speech.js'
 import BigKana from '../components/BigKana.jsx'
@@ -30,7 +30,7 @@ export default function Type({ card, level, stamped, onScore, onAdvance, onNext 
     <>
       <Sheet item={item} level={level} stamped={stamped}>
         <BigKana item={item} />
-        <div className="read">{result === null ? '' : item.script === 'word' ? <Reading item={item} /> : item.r}</div>
+        <div className="read">{result === null ? '' : isWord(item) ? <Reading item={item} /> : item.r}</div>
       </Sheet>
       <form className="ctl" onSubmit={submit}>
         <input
