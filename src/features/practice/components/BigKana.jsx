@@ -1,11 +1,11 @@
-import { soundsOf } from '@/data'
+import { isWord, soundsOf } from '@/data'
 
 // Phrases shrink to fit the square: --len is the characters on the longest line,
 // and phrases over 8 characters wrap onto two lines.
 function size(item) {
   // Reading sentences wrap across lines at a smaller size.
   if (item.script === 'pass') return { cls: item.long ? ' pl' : ' ps' }
-  if (item.script === 'word') {
+  if (isWord(item)) {
     const n = [...item.j].length
     return { cls: ' w', style: { '--len': n > 8 ? Math.ceil(n / 2) : n } }
   }

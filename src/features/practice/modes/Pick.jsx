@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { answerOf, promptOf } from '@/data'
+import { answerOf, isWord, promptOf } from '@/data'
 import { useT } from '@/shared/i18n'
 import { useKey } from '@/shared/hooks/useKey.js'
 import { speak } from '@/shared/lib/speech.js'
@@ -20,7 +20,7 @@ export default function Pick({ card, level, stamped, onScore, onAdvance }) {
   }
   useKey((e) => /^[1-4]$/.test(e.key) && choose(+e.key - 1))
   const chosen = picked !== null ? choices[picked] : null
-  const word = item.script === 'word'
+  const word = isWord(item)
   const p = (i) => promptOf(i, t.lang)
 
   return (

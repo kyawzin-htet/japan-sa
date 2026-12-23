@@ -1,3 +1,5 @@
+import { isWord } from '@/data'
+
 // The reading under a card: romaji, or for a number (or an age) its kana with the romaji below.
 // Phrases also show their Burmese meaning underneath.
 export default function Reading({ item }) {
@@ -6,14 +8,19 @@ export default function Reading({ item }) {
       <>
         <small className="rom">{item.r}</small>
         <small>{item.en}</small>
+        {item.my && (
+          <small className="my" lang="my">
+            {item.my}
+          </small>
+        )}
       </>
     )
-  const my = item.script === 'word' && (
+  const my = isWord(item) && (
     <small className="my" lang="my">
       {item.my}
     </small>
   )
-  if (item.script === 'word' && !/\d/.test(item.j)) {
+  if (isWord(item) && !/\d/.test(item.j)) {
     return (
       <>
         {item.r}

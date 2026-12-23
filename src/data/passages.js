@@ -1,8 +1,10 @@
 // Reading passages. Each passage has four sentences: each sentence is one card, and the four
 // together make a paragraph card in the "paragraphs" groups.
-// A passage: [key, group ('hira' | 'kata'), English title, sentences, start (on for new learners)].
-// A sentence: [kana, romaji, English]. Hiragana passages use only hiragana; katakana passages use
+// A passage: [key, group ('hira' | 'kata' | 'drill'), English title, sentences, start (on for new learners)].
+// A sentence: [kana, romaji, English, Burmese (optional)]. Hiragana passages use only hiragana; katakana passages use
 // katakana for names, places and loanwords, with hiragana for the grammar words (は, の, を, です…).
+// The 'drill' passages come from the practice worksheet (exercise B). They are shown as one list in worksheet order,
+// with no paragraph cards, and they mix scripts the way the worksheet does.
 const P = (key, group, title, sentences, start = false) => ({ key, group, title, sentences, start })
 
 const RAW = [
@@ -103,20 +105,54 @@ const RAW = [
     ['スポーツは からだに いい です。', 'Supootsu wa karada ni ii desu.', 'Sports are good for the body.'],
     ['チームの メンバーは ともだち です。', 'Chiimu no menbaa wa tomodachi desu.', 'My teammates are my friends.'],
   ]),
+
+  // Worksheet B, in worksheet order (exercises 1 to 7).
+  P('d-1', 'drill', 'Worksheet B', [
+    ['やまださんは にほんじんです。', 'Yamada-san wa nihonjin desu.', 'Yamada-san is Japanese.', 'ယမဒါ-ဆန် ဂျပန်လူမျိုး ဖြစ်ပါတယ်။'],
+    ['ワットさんは イギリスじんです。', 'Watto-san wa Igirisujin desu.', 'Watt-san is British.', 'ဝပ်-ဆန် ဗြိတိသျှလူမျိုး ဖြစ်ပါတယ်။'],
+    ['タワポンさんは タイじんです。', 'Tawapon-san wa Taijin desu.', 'Tawapon-san is Thai.', 'တဝပွန်-ဆန် ထိုင်းလူမျိုး ဖြစ်ပါတယ်။'],
+    ['ジュミットさんは ドイツじんです。', 'Jumitto-san wa Doitsujin desu.', 'Jumitto-san is German.', 'ဂျူမစ်တို-ဆန် ဂျာမန်လူမျိုး ဖြစ်ပါတယ်။'],
+    ['やまださんは ぎんこういんです。', 'Yamada-san wa ginkouin desu.', 'Yamada-san is a bank employee.', 'ယမဒါ-ဆန်သည် ဘဏ်ဝန်ထမ်း ဖြစ်ပါတယ်။'],
+    ['ワットさんは せんせいです。', 'Watto-san wa sensei desu.', 'Watt-san is a teacher.', 'ဝပ်-ဆန်သည် ဆရာ ဖြစ်ပါတယ်။'],
+    ['タワポンさんは がくせいです。', 'Tawapon-san wa gakusei desu.', 'Tawapon-san is a student.', 'တဝပွန်-ဆန်သည် ကျောင်းသား ဖြစ်ပါတယ်။'],
+    ['ジュミットさんは かいしゃいんです。', 'Jumitto-san wa kaishain desu.', 'Jumitto-san is a company employee.', 'ဂျူမစ်တို-ဆန်သည် ကုမ္ပဏီဝန်ထမ်း ဖြစ်ပါတယ်။'],
+    ['やまださんは がくせい じゃ ありません。', 'Yamada-san wa gakusei ja arimasen.', 'Yamada-san is not a student.', 'ယမဒါ-ဆန်သည် ကျောင်းသား မဟုတ်ပါ။'],
+    ['ワットさんは ドイツじん じゃ ありません。', 'Watto-san wa Doitsujin ja arimasen.', 'Watt-san is not German.', 'ဝပ်-ဆန်သည် ဂျာမန်လူမျိုး မဟုတ်ပါ။'],
+    ['タワポンさんは せんせい じゃ ありません。', 'Tawapon-san wa sensei ja arimasen.', 'Tawapon-san is not a teacher.', 'တဝပွန်-ဆန်သည် ဆရာ မဟုတ်ပါ။'],
+    ['ジュミットさんは アメリカじん じゃ ありません。', 'Jumitto-san wa Amerikajin ja arimasen.', 'Jumitto-san is not American.', 'ဂျူမစ်တို-ဆန်သည် အမေရိကန်လူမျိုး မဟုတ်ပါ။'],
+    ['やまださんは ぎんこういんですか。 はい、ぎんこういんです。', 'Yamada-san wa ginkouin desu ka. Hai, ginkouin desu.', 'Is Yamada-san a bank employee? Yes, he/she is.', 'ယမဒါ-ဆန်သည် ဘဏ်ဝန်ထမ်း ဟုတ်ပါသလား။ ဟုတ်ကဲ့၊ ဘဏ်ဝန်ထမ်း ဖြစ်ပါတယ်။'],
+    ['ワットさんは かいしゃいんですか。 いいえ、かいしゃいん じゃ ありません。', 'Watto-san wa kaishain desu ka. Iie, kaishain ja arimasen.', 'Is Watt-san a company employee? No, he/she is not.', 'ဝပ်-ဆန်သည် ကုမ္ပဏီဝန်ထမ်း ဟုတ်ပါသလား။ မဟုတ်ပါ၊ ကုမ္ပဏီဝန်ထမ်း မဟုတ်ပါ။'],
+    ['タワポンさんは せんせいですか。 いいえ、せんせい じゃ ありません。', 'Tawapon-san wa sensei desu ka. Iie, sensei ja arimasen.', 'Is Tawapon-san a teacher? No, he/she is not.', 'တဝပွန်-ဆန်သည် ဆရာ ဟုတ်ပါသလား။ မဟုတ်ပါ၊ ဆရာ မဟုတ်ပါ။'],
+    ['ジュミットさんは ドイツじんですか。 はい、ドイツじんです。', 'Jumitto-san wa Doitsujin desu ka. Hai, Doitsujin desu.', 'Is Jumitto-san German? Yes, he/she is.', 'ဂျူမစ်တို-ဆန်သည် ဂျာမန်လူမျိုး ဟုတ်ပါသလား။ ဟုတ်ကဲ့၊ ဂျာမန်လူမျိုး ဖြစ်ပါတယ်။'],
+    ['あのかたは どなたですか。 イーさんです。AKCの けんきゅうしゃです。', 'Ano kata wa donata desu ka. Ii-san desu. AKC no kenkyuusha desu.', 'Who is that person? That is Yi-san. He/she is a researcher at AKC.', 'ထိုသူက ဘယ်သူလဲ။ အီ-ဆန်ပါ။ AKC ၏ သုတေသီ ဖြစ်ပါတယ်။'],
+    ['あのかたは どなたですか。 ワンさんです。こうべびょういんの いしゃです。', 'Ano kata wa donata desu ka. Wan-san desu. Koube byouin no isha desu.', 'Who is that person? That is Wan-san. He/she is a doctor at Kobe Hospital.', 'ထိုသူက ဘယ်သူလဲ။ ဝမ်-ဆန်ပါ။ ကိုဘေဆေးရုံ၏ ဆရာဝန် ဖြစ်ပါတယ်။'],
+    ['あのかたは どなたですか。 カリナさんです。ふじだいがくの がくせいです。', 'Ano kata wa donata desu ka. Karina-san desu. Fujidaigaku no gakusei desu.', 'Who is that person? That is Karina-san. He/she is a student at Fuji University.', 'ထိုသူက ဘယ်သူလဲ။ ကာရီနာ-ဆန်ပါ။ ဖူဂျီတက္ကသိုလ်၏ ကျောင်းသား ဖြစ်ပါတယ်။'],
+    ['あのかたは どなたですか。 サントスさんです。ブラジルエアの しゃいんです。', 'Ano kata wa donata desu ka. Santosu-san desu. Burajiru ea no shain desu.', 'Who is that person? That is Santos-san. He/she is an employee of Brazil Air.', 'ထိုသူက ဘယ်သူလဲ။ ဆန်တိုစ်-ဆန်ပါ။ ဘရာဇီလေကြောင်း၏ ဝန်ထမ်း ဖြစ်ပါတယ်။'],
+    ['やまださんは ぎんこういんです。 イーさんも ぎんこういんですか。 いいえ、イーさんは ぎんこういん じゃ ありません。', 'Yamada-san wa ginkouin desu. Ii-san mo ginkouin desu ka. Iie, Ii-san wa ginkouin ja arimasen.', 'Yamada-san is a bank employee. Is Yi-san a bank employee too? No, Yi-san is not a bank employee.', 'ယမဒါ-ဆန်သည် ဘဏ်ဝန်ထမ်း ဖြစ်ပါတယ်။ အီ-ဆန်လည်း ဘဏ်ဝန်ထမ်း ဟုတ်ပါသလား။ မဟုတ်ပါ၊ အီ-ဆန်သည် ဘဏ်ဝန်ထမ်း မဟုတ်ပါ။'],
+    ['ワットさんは せんせいです。 ワンさんも せんせいですか。 いいえ、ワンさんは せんせい じゃ ありません。', 'Watto-san wa sensei desu. Wan-san mo sensei desu ka. Iie, Wan-san wa sensei ja arimasen.', 'Watt-san is a teacher. Is Wan-san a teacher too? No, Wan-san is not a teacher.', 'ဝပ်-ဆန်သည် ဆရာ ဖြစ်ပါတယ်။ ဝမ်-ဆန်လည်း ဆရာ ဟုတ်ပါသလား။ မဟုတ်ပါ၊ ဝမ်-ဆန်သည် ဆရာ မဟုတ်ပါ။'],
+    ['タワポンさんは がくせいです。 カリナさんも がくせいですか。 はい、カリナさんも がくせいです。', 'Tawapon-san wa gakusei desu. Karina-san mo gakusei desu ka. Hai, Karina-san mo gakusei desu.', 'Tawapon-san is a student. Is Karina-san a student too? Yes, Karina-san is a student too.', 'တဝပွန်-ဆန်သည် ကျောင်းသား ဖြစ်ပါတယ်။ ကာရီနာ-ဆန်လည်း ကျောင်းသား ဟုတ်ပါသလား။ ဟုတ်ကဲ့၊ ကာရီနာ-ဆန်လည်း ကျောင်းသား ဖြစ်ပါတယ်။'],
+    ['ジュミットさんは ドイツじんです。 サントスさんも ドイツじんですか。 いいえ、サントスさんは ドイツじん じゃ ありません。', 'Jumitto-san wa Doitsujin desu. Santosu-san mo Doitsujin desu ka. Iie, Santosu-san wa Doitsujin ja arimasen.', 'Jumitto-san is German. Is Santos-san German too? No, Santos-san is not German.', 'ဂျူမစ်တို-ဆန်သည် ဂျာမန်လူမျိုး ဖြစ်ပါတယ်။ ဆန်တိုစ်-ဆန်လည်း ဂျာမန်လူမျိုး ဟုတ်ပါသလား။ မဟုတ်ပါ၊ ဆန်တိုစ်-ဆန်သည် ဂျာမန်လူမျိုး မဟုတ်ပါ။'],
+    ['やまださんは なんさいですか。 やまださんは さんじゅうはっさいです。', 'Yamada-san wa nansai desu ka. Yamada-san wa sanjuuhassai desu.', 'How old is Yamada-san? Yamada-san is 38 years old.', 'ယမဒါ-ဆန်သည် အသက် ဘယ်လောက်ရှိပါသလဲ။ ယမဒါ-ဆန်သည် အသက် ၃၈ နှစ် ရှိပါတယ်။'],
+    ['ワットさんは なんさいですか。 ワットさんは よんじゅうごさいです。', 'Watto-san wa nansai desu ka. Watto-san wa yonjuugosai desu.', 'How old is Watt-san? Watt-san is 45 years old.', 'ဝပ်-ဆန်သည် အသက် ဘယ်လောက်ရှိပါသလဲ။ ဝပ်-ဆန်သည် အသက် ၄၅ နှစ် ရှိပါတယ်။'],
+    ['タワポンさんは なんさいですか。 タワポンさんは じゅうきゅうさいです。', 'Tawapon-san wa nansai desu ka. Tawapon-san wa juukyuusai desu.', 'How old is Tawapon-san? Tawapon-san is 19 years old.', 'တဝပွန်-ဆန်သည် အသက် ဘယ်လောက်ရှိပါသလဲ။ တဝပွန်-ဆန်သည် အသက် ၁၉ နှစ် ရှိပါတယ်။'],
+    ['ジュミットさんは なんさいですか。 ジュミットさんは ごじゅうにさいです。', 'Jumitto-san wa nansai desu ka. Jumitto-san wa gojuunisai desu.', 'How old is Jumitto-san? Jumitto-san is 52 years old.', 'ဂျူမစ်တို-ဆန်သည် အသက် ဘယ်လောက်ရှိပါသလဲ။ ဂျူမစ်တို-ဆန်သည် အသက် ၅၂ နှစ် ရှိပါတယ်။'],
+  ]),
 ]
 
-// The sentence groups and the paragraph groups, for each script.
+// The sentence groups and the paragraph groups, for each script; Worksheet B is one list of its own.
 export const PASS_GROUPS = [
   { key: 'hiraSent', cols: 1 },
   { key: 'kataSent', cols: 1 },
   { key: 'hiraLong', cols: 1 },
   { key: 'kataLong', cols: 1 },
+  { key: 'drillSent', cols: 1 },
 ]
 
-const cell = (j, r, en, title, row, group, long) => ({ j, k: j, r, en, title, row, group, script: 'pass', long })
+const cell = (j, r, en, title, row, group, long, my) => ({ j, k: j, r, en, title, row, group, script: 'pass', long, my })
 
 // Each passage gives a row of sentence cards, and a row holding the whole passage as one paragraph card.
-export const PASS_ROWS = RAW.flatMap(({ key, group, title, sentences, start }) => {
+// Worksheet B is a single row of all its sentences in order, with no paragraph card.
+const STORY_ROWS = RAW.filter((p) => p.group !== 'drill').flatMap(({ key, group, title, sentences, start }) => {
   const sg = `${group}Sent`
   const lg = `${group}Long`
   const sentenceRow = { key, group: sg, title, start, cells: sentences.map(([j, r, en]) => cell(j, r, en, title, key, sg, false)) }
@@ -134,3 +170,17 @@ export const PASS_ROWS = RAW.flatMap(({ key, group, title, sentences, start }) =
   }
   return [sentenceRow, paragraphRow]
 })
+
+const DRILL = RAW.filter((p) => p.group === 'drill')
+const drillRow = {
+  key: 'drill',
+  group: 'drillSent',
+  title: 'Worksheet B',
+  start: false,
+  // Numbered as on the worksheet: exercise 1 to 7, then the item within it, e.g. 3-2.
+  cells: DRILL.flatMap((p) =>
+    p.sentences.map(([j, r, en, my], i) => ({ ...cell(j, r, en, p.title, 'drill', 'drillSent', false, my), no: `${Math.floor(i / 4) + 1}-${(i % 4) + 1}` })),
+  ),
+}
+
+export const PASS_ROWS = [...STORY_ROWS, drillRow]
