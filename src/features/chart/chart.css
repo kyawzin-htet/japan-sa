@@ -58,3 +58,57 @@
 @media(max-width:600px){.tbl.num.more .c .kana.long{font-size:13px}}
 /* Worksheet numbers (e.g. 3-2) shown above each reading sentence. */
 .tbl.pass .c .no,.tbl.ex .c .no{font-size:12px;opacity:.7;text-align:left;align-self:stretch}
+
+/* Lesson 3 and 4 use the same layout as lesson 2 (copied rules, keyed by script). */
+.tbl.lesson3{gap:10px}
+.tbl.word .r{display:flex;flex-wrap:wrap;gap:4px}
+.tbl.lesson3 .r{display:flex;flex-wrap:wrap;gap:4px}
+.tbl.word .rl{flex:0 0 100%;min-height:34px}
+.tbl.lesson3 .rl{flex:0 0 100%;min-height:34px}
+.tbl.word .c{flex:1 1 auto;padding:4px 12px;min-height:48px}
+.tbl.lesson3 .c{flex:1 1 auto;padding:4px 12px;min-height:48px}
+.tbl.word .c .kana{font-size:20px;white-space:nowrap}
+.tbl.lesson3 .c .kana{font-size:20px;white-space:nowrap}
+@media(max-width:600px){.tbl.word .c .kana{font-size:18px}}
+@media(max-width:600px){.tbl.lesson3 .c .kana{font-size:18px}}
+.tbl.word.ages .r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tbl.lesson3.ages .r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tbl.word.ages .rl{grid-column:1/-1}
+.tbl.lesson3.ages .rl{grid-column:1/-1}
+.tbl.word.ages .c{padding:4px 0}
+.tbl.lesson3.ages .c{padding:4px 0}
+/* Five phrase groups: let the group switch wrap onto two lines on phones. */
+@media(max-width:600px){.chart.word .chead .seg{flex-wrap:wrap}.chart.word .chead .seg button{flex:1 1 30%}}
+@media(max-width:600px){.chart.lesson3 .chead .seg{flex-wrap:wrap}.chart.lesson3 .chead .seg button{flex:1 1 30%}}
+.tbl.lesson4{gap:10px}
+.tbl.word .r{display:flex;flex-wrap:wrap;gap:4px}
+.tbl.lesson4 .r{display:flex;flex-wrap:wrap;gap:4px}
+.tbl.word .rl{flex:0 0 100%;min-height:34px}
+.tbl.lesson4 .rl{flex:0 0 100%;min-height:34px}
+.tbl.word .c{flex:1 1 auto;padding:4px 12px;min-height:48px}
+.tbl.lesson4 .c{flex:1 1 auto;padding:4px 12px;min-height:48px}
+.tbl.word .c .kana{font-size:20px;white-space:nowrap}
+.tbl.lesson4 .c .kana{font-size:20px;white-space:nowrap}
+@media(max-width:600px){.tbl.word .c .kana{font-size:18px}}
+@media(max-width:600px){.tbl.lesson4 .c .kana{font-size:18px}}
+.tbl.word.ages .r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tbl.lesson4.ages .r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tbl.word.ages .rl{grid-column:1/-1}
+.tbl.lesson4.ages .rl{grid-column:1/-1}
+.tbl.word.ages .c{padding:4px 0}
+.tbl.lesson4.ages .c{padding:4px 0}
+/* Five phrase groups: let the group switch wrap onto two lines on phones. */
+@media(max-width:600px){.chart.word .chead .seg{flex-wrap:wrap}.chart.word .chead .seg button{flex:1 1 30%}}
+@media(max-width:600px){.chart.lesson4 .chead .seg{flex-wrap:wrap}.chart.lesson4 .chead .seg button{flex:1 1 30%}}
+
+/* Lesson 3 and 4: pack the word cards into a grid so a whole group fits on screen without scrolling. */
+.tbl.lesson3 .r,.tbl.lesson4 .r{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.tbl.lesson3 .rl,.tbl.lesson4 .rl{grid-column:1/-1}
+.tbl.lesson3 .c,.tbl.lesson4 .c{flex:initial;width:auto;padding:6px 6px;min-height:0}
+.tbl.lesson3 .c .kana,.tbl.lesson4 .c .kana{font-size:18px}
+
+/* Floors: the same compact grid as lessons 3 and 4. */
+.tbl.floors .r{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.tbl.floors .rl{grid-column:1/-1}
+.tbl.floors .c{flex:initial;width:auto;padding:6px 6px;min-height:0}
+.tbl.floors .c .kana{font-size:18px}
