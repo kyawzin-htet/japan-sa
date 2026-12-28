@@ -1,6 +1,8 @@
 import { NUM_GROUPS, NUM_ROWS } from './numbers.js'
 import { WORD_GROUPS, WORD_ROWS } from './words.js'
 import { LESSON2_GROUPS, LESSON2_ROWS } from './lesson2.js'
+import { LESSON3_GROUPS, LESSON3_ROWS } from './lesson3.js'
+import { LESSON4_GROUPS, LESSON4_ROWS } from './lesson4.js'
 import { PASS_GROUPS, PASS_ROWS } from './passages.js'
 import { EX_GROUPS, EX_ROWS } from './exercises.js'
 
@@ -48,6 +50,8 @@ export const SCRIPTS = [
   { key: 'num', label: 'Numbers', name: '数字', hash: 'numbers', chart: 'numChartTitle' },
   { key: 'word', label: 'Phrases', name: '言葉', hash: 'phrases', chart: 'wordChartTitle' },
   { key: 'lesson2', label: 'Lesson 2', name: '第2課', hash: 'lesson-2', chart: 'lesson2ChartTitle' },
+  { key: 'lesson3', label: 'Lesson 3', name: '第3課', hash: 'lesson-3', chart: 'lesson3ChartTitle' },
+  { key: 'lesson4', label: 'Lesson 4', name: '第4課', hash: 'lesson-4', chart: 'lesson4ChartTitle' },
   { key: 'pass', label: 'Reading', name: '読解', hash: 'reading', chart: 'passChartTitle' },
   { key: 'ex', label: 'Exercise B', name: 'れんしゅうB', hash: 'exercise-b', chart: 'exChartTitle' },
 ]
@@ -96,8 +100,8 @@ const build = (script) =>
     }),
   }))
 
-const ROWS_BY = { hira: build('hira'), kata: build('kata'), num: NUM_ROWS, word: WORD_ROWS, lesson2: LESSON2_ROWS, pass: PASS_ROWS, ex: EX_ROWS }
-const GROUPS_BY = { hira: KANA_GROUPS, kata: KANA_GROUPS, num: NUM_GROUPS, word: WORD_GROUPS, lesson2: LESSON2_GROUPS, pass: PASS_GROUPS, ex: EX_GROUPS }
+const ROWS_BY = { hira: build('hira'), kata: build('kata'), num: NUM_ROWS, word: WORD_ROWS, lesson2: LESSON2_ROWS, lesson3: LESSON3_ROWS, lesson4: LESSON4_ROWS, pass: PASS_ROWS, ex: EX_ROWS }
+const GROUPS_BY = { hira: KANA_GROUPS, kata: KANA_GROUPS, num: NUM_GROUPS, word: WORD_GROUPS, lesson2: LESSON2_GROUPS, lesson3: LESSON3_GROUPS, lesson4: LESSON4_GROUPS, pass: PASS_GROUPS, ex: EX_GROUPS }
 const ITEMS_BY = Object.fromEntries(Object.entries(ROWS_BY).map(([k, rows]) => [k, rows.flatMap((r) => r.cells.filter(Boolean))]))
 
 export const rowsFor = (script) => ROWS_BY[script]
@@ -109,7 +113,8 @@ export const itemsFor = (script) => ITEMS_BY[script]
 export const ROWS = ROWS_BY.hira
 
 // Phrases and lesson 2 vocabulary share the same card layout: English meaning, romaji and Burmese.
-export const isWord = (item) => item.script === 'word' || item.script === 'lesson2'
+const WORD_SCRIPTS = ['word', 'lesson2', 'lesson3', 'lesson4']
+export const isWord = (item) => WORD_SCRIPTS.includes(item.script)
 
 // Full sentences (reading passages and exercise B) show their romaji and English, one sentence per card.
 export const isSentenceScript = (key) => key === 'pass' || key === 'ex'
