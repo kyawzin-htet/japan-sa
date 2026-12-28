@@ -22,12 +22,12 @@
 @media(max-width:600px){.c .kana{font-size:20px}.c .kana.long{font-size:14px}.r{grid-template-columns:2.9em repeat(var(--n),minmax(0,1fr))}.tbl.num .r{grid-template-columns:4em repeat(var(--n),minmax(0,1fr))}.c small{font-size:11px;text-align:center}}
 @media(max-width:600px){.chead .seg{width:100%}.c{min-height:52px}.tbl{gap:5px}.r{gap:5px}}
 /* Reading: each passage is a heading with its sentences stacked underneath, one per line. */
-.tbl.pass{gap:10px}
-.tbl.pass .r{display:flex;flex-wrap:wrap;gap:4px}
-.tbl.pass .rl{flex:0 0 100%;min-height:34px}
-.tbl.pass .c{flex:1 1 100%;padding:6px 12px;min-height:48px}
-.tbl.pass .c .kana{font-size:19px;white-space:normal;text-align:left;align-self:stretch}
-.tbl.pass .c small{text-align:left;align-self:stretch}
+.tbl.pass,.tbl.ex{gap:10px}
+.tbl.pass .r,.tbl.ex .r{display:flex;flex-wrap:wrap;gap:4px}
+.tbl.pass .rl,.tbl.ex .rl{flex:0 0 100%;min-height:34px}
+.tbl.pass .c,.tbl.ex .c{flex:1 1 100%;padding:6px 12px;min-height:48px}
+.tbl.pass .c .kana,.tbl.ex .c .kana{font-size:19px;white-space:normal;text-align:left;align-self:stretch}
+.tbl.pass .c small,.tbl.ex .c small{text-align:left;align-self:stretch}
 /* Phrases: each row is a heading with its phrases wrapping underneath. */
 .tbl.word{gap:10px}
 .tbl.lesson2{gap:10px}
@@ -57,4 +57,4 @@
 .tbl.num.more .c .kana.long{white-space:normal;line-height:1.25;font-size:15px;overflow-wrap:anywhere;text-align:center}
 @media(max-width:600px){.tbl.num.more .c .kana.long{font-size:13px}}
 /* Worksheet numbers (e.g. 3-2) shown above each reading sentence. */
-.tbl.pass .c .no{font-size:12px;opacity:.7;text-align:left;align-self:stretch}
+.tbl.pass .c .no,.tbl.ex .c .no{font-size:12px;opacity:.7;text-align:left;align-self:stretch}

@@ -1,3 +1,4 @@
+import { isSentenceScript } from '@/data'
 import { level, scriptOf } from '@/features/progress'
 import { useT } from '@/shared/i18n'
 import { speak } from '@/shared/lib/speech.js'
@@ -10,7 +11,7 @@ export default function PracticePanel({ st, deck, onMode }) {
   const t = useT()
   const { card } = deck
   // Reading passages are studied on the flashcard only.
-  const passages = scriptOf(st) === 'pass'
+  const passages = isSentenceScript(scriptOf(st))
   const modes = passages ? MODES.filter((m) => m.key === 'learn') : MODES
   const mode = passages ? 'learn' : st.mode
   const { View } = modeByKey(mode)

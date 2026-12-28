@@ -1,4 +1,4 @@
-import { groupsFor, isWord, rowsFor, scriptByKey } from '@/data'
+import { groupsFor, isSentence, isWord, rowsFor, scriptByKey } from '@/data'
 import { level, scriptOf } from '@/features/progress'
 import SegmentedControl from '@/shared/components/SegmentedControl.jsx'
 import { useT } from '@/shared/i18n'
@@ -31,7 +31,7 @@ export default function Chart({ st, current, onGroup, onToggleRow, onSelect }) {
               // Three-character numerals (二十六) get a smaller face and just the digits below.
               const word = isWord(c)
               // Reading sentences show their romaji under a long line of kana.
-              const pass = c.script === 'pass'
+              const pass = isSentence(c)
               const long = !word && !pass && c.j.length > 2
               // Phrases show their romaji, ages their kana reading.
               const sub = pass ? c.r : word ? (c.k !== c.j && /\d/.test(c.j) ? c.k : c.r) : long ? c.d : c.d ? `${c.d} · ${c.r}` : c.r
