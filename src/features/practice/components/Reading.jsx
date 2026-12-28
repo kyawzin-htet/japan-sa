@@ -1,9 +1,9 @@
-import { isWord } from '@/data'
+import { isSentence, isWord } from '@/data'
 
 // The reading under a card: romaji, or for a number (or an age) its kana with the romaji below.
 // Phrases also show their Burmese meaning underneath.
 export default function Reading({ item }) {
-  if (item.script === 'pass')
+  if (isSentence(item))
     return (
       <>
         <small className="rom">{item.r}</small>

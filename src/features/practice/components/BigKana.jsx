@@ -1,10 +1,10 @@
-import { isWord, soundsOf } from '@/data'
+import { isSentence, isWord, soundsOf } from '@/data'
 
 // Phrases shrink to fit the square: --len is the characters on the longest line,
 // and phrases over 8 characters wrap onto two lines.
 function size(item) {
   // Reading sentences wrap across lines at a smaller size.
-  if (item.script === 'pass') return { cls: item.long ? ' pl' : ' ps' }
+  if (isSentence(item)) return { cls: item.long ? ' pl' : ' ps' }
   if (isWord(item)) {
     const n = [...item.j].length
     return { cls: ' w', style: { '--len': n > 8 ? Math.ceil(n / 2) : n } }
@@ -15,7 +15,7 @@ function size(item) {
 // With annotate (after Show), each passage character gets its sound written above it.
 export default function BigKana({ item, annotate = false }) {
   const { cls, style } = size(item)
-  if (annotate && item.script === 'pass')
+  if (annotate && isSentence(item))
     return (
       <div className={`big kana ann${cls}`} style={style}>
         {soundsOf(item.j).map((u, i) => (u.r ? <ruby key={i}>{u.ch}<rt>{u.r}</rt></ruby> : u.ch))}
